@@ -25,8 +25,8 @@ React (Vite) + Django + MySQL. Tested with Postman.
    - Start: `gunicorn config.wsgi`
    - Environment: `DB_HOST`, `DB_PORT=4000`, `DB_USER`, `DB_PASSWORD`, `DB_NAME=cinema`, `DB_SSL=1`, `SECRET_KEY=<long random text>`, `PYTHON_VERSION=3.12.8`
    - Check: `https://<name>.onrender.com/api/movies` returns JSON.
-4. Frontend: put your Render address in `frontend/vercel.json`, push, then vercel.com > New Project > same repo, Root Directory `frontend` (Vite is detected) > Deploy.
-5. Submit the Vercel link. The free Render server sleeps when idle, so open the link a minute or two before evaluation.
+4. Frontend: Render > New > Static Site, same repo. Root `frontend`, build `npm install && npm run build`, publish `dist`. Under Redirects/Rewrites add source `/api/*`, destination `https://<backend>.onrender.com/api/*`, action Rewrite.
+5. Submit the static site link. The free backend sleeps when idle, so open the site a minute or two before evaluation.
 
 ## Test
 - Postman: import `postman/collection.json`, set the `base` variable to your backend URL, use Run collection on a fresh database (on later runs change the request_id values).

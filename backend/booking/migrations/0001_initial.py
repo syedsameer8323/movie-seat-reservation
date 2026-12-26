@@ -47,6 +47,7 @@ class Migration(migrations.Migration):
                 ('status', models.CharField(choices=[('CONFIRMED', 'CONFIRMED'), ('CANCELLED', 'CANCELLED')], default='CONFIRMED', max_length=10)),
                 ('request_id', models.CharField(max_length=64, unique=True)),
                 ('movie', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='bookings', to='booking.movie')),
+                ('user', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='bookings', to='booking.user')),
             ],
             options={
                 'db_table': 'bookings',
@@ -68,11 +69,6 @@ class Migration(migrations.Migration):
             model_name='booking',
             name='seats',
             field=models.ManyToManyField(related_name='history', to='booking.seat'),
-        ),
-        migrations.AddField(
-            model_name='booking',
-            name='user',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='bookings', to='booking.user'),
         ),
         migrations.AddConstraint(
             model_name='seat',
