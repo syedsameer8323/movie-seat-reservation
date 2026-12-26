@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import Home, { Poster } from "./Home.jsx";
 
 const PRICE = 150;
 const when = (s) => new Date(s).toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -24,19 +25,7 @@ const Status = ({ error }) => <p className={error ? "error" : "muted"} role="sta
 
 function Movies() {
   const { data, error } = useLoad("/movies");
-  if (!data) return <Status error={error} />;
-  return <>
-    <h1>Choose tonight’s story</h1>
-    <p className="muted">₹150 a seat. Book four or more and save 15%.</p>
-    <div className="films">{data.movies.map((m, i) =>
-      <article key={m.id} className={m.started ? "film closed" : "film"}>
-        <div className={"poster p" + (i % 5)}><span>{m.title}</span></div>
-        <h2>{m.title}</h2>
-        <p className="muted">{m.genre}<br />{m.duration} min<br />{when(m.show_time)}</p>
-        {m.started ? <b>Show started</b> : <a className="btn" href={"#/movie/" + m.id}>{m.available ? `Pick seats (${m.available} left)` : "Sold out"}</a>}
-      </article>)}
-    </div>
-  </>;
+  return data ? <Home movies={data.movies} /> : <Status error={error} />;
 }
 
 function Seats({ id }) {
@@ -74,6 +63,7 @@ function Seats({ id }) {
     }
   }
   return <>
+    <div className="thumb"><Poster title={movie.title} /></div>
     <h1>{movie.title}</h1>
     <p className="muted">{when(movie.show_time)}</p>
     <div className="hall">
